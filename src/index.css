@@ -1,0 +1,261 @@
+/* ============================================================
+   Big Data Experience — Global Styles
+   ============================================================ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----- Reset & Base ----- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: #030014;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  body { cursor: auto; }
+}
+
+/* ----- Scrollbar ----- */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.25);
+  border-radius: 2px;
+}
+
+/* ----- Selection ----- */
+::selection {
+  background: rgba(0, 240, 255, 0.25);
+  color: #00f0ff;
+}
+
+/* ============================================================
+   Glassmorphism & Neon Utilities
+   ============================================================ */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5),
+                 0 0 40px rgba(0, 240, 255, 0.2);
+  }
+
+  .neon-text-pink {
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.5),
+                 0 0 40px rgba(255, 0, 255, 0.2);
+  }
+
+  .neon-border {
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.15),
+                inset 0 0 15px rgba(0, 240, 255, 0.05);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #00f0ff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ----- Micro-Interaction Utilities ----- */
+  .tilt-hover {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease;
+    transform-style: preserve-3d;
+  }
+  .tilt-hover:hover {
+    transform: perspective(800px) rotateY(4deg) rotateX(-2deg) translateY(-2px) scale(1.015);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.12),
+                0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .glow-hover {
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .glow-hover:hover {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15),
+                0 0 45px rgba(0, 240, 255, 0.04);
+    border-color: rgba(0, 240, 255, 0.15);
+  }
+
+  .float-gentle {
+    animation: gentleFloat 6s ease-in-out infinite;
+  }
+
+  .pulse-glow-border {
+    animation: pulseGlowBorder 3s ease-in-out infinite;
+  }
+
+  .breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+}
+
+/* ============================================================
+   Section Layout
+   ============================================================ */
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.section-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* Ambient background tint — very subtle, lets 3D show through */
+.bg-ambient {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 240, 255, 0.015) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 0, 255, 0.01) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(100, 0, 255, 0.01) 0%, transparent 60%);
+}
+
+/* ============================================================
+   Animation Keyframes
+   ============================================================ */
+
+/* Binary rain fall */
+@keyframes dataRain {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Floating code fragments */
+@keyframes floatFragment {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.06; }
+  50% { transform: translate(40px, -80px) rotate(180deg); opacity: 0.05; }
+  92% { opacity: 0.06; }
+  100% { transform: translate(80px, -160px) rotate(360deg); opacity: 0; }
+}
+
+/* Horizontal scan beam */
+@keyframes scanBeam {
+  0% { top: -2px; }
+  100% { top: 100vh; }
+}
+
+/* Horizontal data flow lines */
+@keyframes horizontalFlow {
+  0%, 100% { opacity: 0; }
+  30% { opacity: 0.04; }
+  50% { opacity: 0.06; }
+  70% { opacity: 0.04; }
+}
+
+/* Gentle float for cards */
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Breathing scale */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.9; }
+}
+
+/* Pulsing glow border */
+@keyframes pulseGlowBorder {
+  0%, 100% { box-shadow: 0 0 12px rgba(0, 240, 255, 0.1); }
+  50% { box-shadow: 0 0 25px rgba(0, 240, 255, 0.2), 0 0 50px rgba(0, 240, 255, 0.05); }
+}
+
+/* Loading bar pulse */
+@keyframes loading-pulse {
+  0%, 100% { width: 0%; opacity: 0; }
+  50% { width: 100%; opacity: 1; }
+}
+
+/* Orbit ring rotation */
+@keyframes orbitSpin {
+  0% { transform: rotateZ(0deg); }
+  100% { transform: rotateZ(360deg); }
+}
+
+/* Shimmer sweep for glass cards */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+/* ============================================================
+   Interactive Card Shimmer Effect
+   ============================================================ */
+.glass-interactive {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-interactive::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.03),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: none;
+  pointer-events: none;
+}
+
+.glass-interactive:hover::after {
+  animation: shimmer 0.8s ease forwards;
+}
+
